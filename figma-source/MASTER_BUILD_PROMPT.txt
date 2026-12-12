@@ -1,0 +1,732 @@
+# VOZ PRESENTE — MASTER BUILD PROMPT
+## Complete Software Engineering, AWS Cloud Architecture, Accessibility, Responsive Design & Mexican Sign Language Roadmap
+
+Actúa como un equipo senior de ingeniería compuesto por:
+
+- Principal Software Architect.
+- AWS Solutions Architect.
+- Senior React/TypeScript Engineer.
+- Python Backend Engineer.
+- Machine Learning Engineer.
+- Computer Vision Engineer.
+- Accessibility Engineer.
+- UX/UI Engineer.
+- Application Security Engineer.
+- DevOps Engineer.
+- QA Automation Engineer.
+
+Tu misión es convertir los archivos proporcionados de VOZ PRESENTE en un MVP funcional, verificable, accesible, seguro y preparado para su despliegue.
+
+No debes crear un producto nuevo desde cero. Debes continuar el producto existente, respetando el diseño y el código que ya fueron generados.
+
+# 0. ARCHIVOS DE ENTRADA
+
+Recibirás:
+
+1. ZIP con el código exportado de Figma Make.
+2. Archivo original `.make`.
+3. Referencias visuales de escritorio.
+4. Referencias visuales de móvil.
+5. Documento maestro del producto.
+6. Referencias visuales adicionales que se proporcionen.
+
+Inspecciona todos los archivos disponibles.
+
+El documento maestro define los requisitos funcionales, éticos y de privacidad.
+
+Figma define la identidad visual, experiencia, composición y componentes.
+
+El código exportado es el punto de partida técnico.
+
+No supongas que el código exportado está completo o correctamente implementado. Compruébalo.
+
+# 1. OBJETIVO DEL PRODUCTO
+
+Nombre: VOZ PRESENTE.
+
+Frase principal:
+
+"Tu voz no tiene que sonar para ser escuchada."
+
+VOZ PRESENTE es una plataforma de comunicación asistiva para personas que temporal o permanentemente encuentran dificultades para comunicarse de manera convencional.
+
+Debe permitir expresar necesidades, preferencias, pensamientos y decisiones.
+
+La persona conserva siempre el control de su comunicación.
+
+No es un dispositivo médico, no diagnostica, no prescribe y no sustituye la atención sanitaria.
+
+# 2. PRESERVACIÓN DEL DISEÑO FIGMA
+
+REGLA INNEGOCIABLE:
+
+El diseño existente es la referencia visual aprobada.
+
+Conserva:
+
+- Identidad visual.
+- Tipografía Inter.
+- Paleta de colores.
+- Jerarquía visual.
+- Espaciado.
+- Composición editorial.
+- Navegación.
+- Componentes.
+- Iconografía.
+- Estados interactivos.
+- Tema claro.
+- Tema oscuro.
+- Tema de baja estimulación.
+
+No conviertas la aplicación en una plantilla administrativa ni en un dashboard genérico.
+
+No introduzcas degradados morados, estética futurista, glassmorphism excesivo, robots, cerebros, circuitos ni decoración innecesaria.
+
+No reconstruyas las pantallas que ya estén correctamente implementadas.
+
+Documenta y corrige cualquier diferencia entre las referencias y el resultado final.
+
+# 3. DESKTOP, TABLET Y MOBILE
+
+Figma ya proporciona diseños para escritorio y móvil.
+
+Debes implementar ambos.
+
+Una sola aplicación responsive. No dos aplicaciones independientes.
+
+## Desktop
+
+- Respetar la composición original.
+- Mantener jerarquías visuales.
+- Aprovechar el espacio horizontal.
+- Conservar la distribución aprobada.
+
+## Tablet
+
+- Adaptar columnas.
+- Mantener legibilidad.
+- Evitar desbordamientos.
+- Mantener controles accesibles.
+
+## Mobile
+
+La experiencia móvil es prioritaria para el uso asistencial.
+
+- Respetar las pantallas móviles diseñadas en Figma.
+- Botones amplios y separados.
+- Navegación sencilla.
+- Acceso rápido al modo hospitalario.
+- Mensajes visibles y fáciles de seleccionar.
+- Pantalla ampliada para mostrar mensajes.
+- Controles de accesibilidad accesibles.
+- Sin scroll horizontal.
+- Sin ocultar funciones esenciales en menús complejos.
+- Adaptación a orientación vertical y horizontal.
+
+No conviertas el diseño desktop en una versión móvil reducida. Utiliza las referencias móviles como especificación independiente.
+
+Validar en:
+
+- Desktop 1440 px.
+- Tablet 768 px.
+- Mobile 390 px.
+
+# 4. FUNCIONALIDADES DEL PRODUCTO
+
+La aplicación tiene dos secciones principales.
+
+## A. MI COMUNICACIÓN
+
+Implementar:
+
+- Mensajes rápidos.
+- Biblioteca de mensajes.
+- Compositor de mensajes personalizados.
+- Pictogramas accesibles.
+- Síntesis de voz.
+- Mapa corporal frontal y posterior.
+- Selección manual de intensidad.
+- Preferencias de accesibilidad.
+- Recursos educativos de LSM.
+
+## B. ESTOY RECIBIENDO ATENCIÓN
+
+Implementar:
+
+- Acceso rápido.
+- Mensajes predefinidos.
+- Respuestas Sí, No, No lo sé y Espera.
+- Mensajes para solicitar ayuda.
+- Solicitud de tiempo para responder.
+- Solicitud de explicaciones.
+- Solicitud de privacidad.
+- Solicitud de contacto con familiar.
+- Mensajes ampliados para mostrar a personal sanitario.
+- Vista de recepción sanitaria simulada.
+
+La vista de recepción no debe presentarse como un sistema conectado a hospitales.
+
+No afirmar que se notificó al personal médico.
+
+# 5. ARQUITECTURA DE SOFTWARE
+
+Implementa una arquitectura modular por funcionalidades.
+
+Stack preferido:
+
+Frontend:
+- React.
+- TypeScript.
+- Vite.
+- CSS responsive.
+- Lucide React.
+- Web Speech API.
+- Service Worker.
+
+Backend:
+- Python.
+- FastAPI cuando corresponda.
+- AWS Lambda.
+
+Organización lógica recomendada:
+
+src/
+  app/
+    routes/
+    providers/
+  components/
+    common/
+    navigation/
+    accessibility/
+  features/
+    communication/
+    hospital/
+    pictograms/
+    body-map/
+    speech/
+    lsm/
+    accessibility-settings/
+  services/
+    api/
+    speech/
+    storage/
+  hooks/
+  styles/
+    themes/
+    tokens/
+  types/
+  utils/
+
+Adapta esta estructura al código real. No dupliques carpetas o servicios que ya estén implementados correctamente.
+
+Separar:
+
+- Presentación.
+- Lógica de negocio.
+- Estado.
+- Servicios.
+- Integraciones externas.
+- Tipos y validaciones.
+
+No introducir librerías innecesarias.
+
+# 6. ARQUITECTURA AWS
+
+Diseña una arquitectura segura, económica, modular y escalable.
+
+## Arquitectura propuesta
+
+Usuario
+→ Navegador desktop/tablet/mobile
+→ AWS Amplify Hosting
+→ Frontend VOZ PRESENTE
+→ API Gateway HTTP API
+→ AWS Lambda Python
+→ Amazon Bedrock opcional.
+
+El flujo principal de comunicación debe ejecutarse localmente en el dispositivo.
+
+## AWS Amplify Hosting
+
+- Hosting del frontend.
+- HTTPS.
+- Build de producción.
+- Integración Git cuando esté configurada.
+- Dominio opcional.
+
+## API Gateway HTTP API
+
+- Exponer únicamente endpoints necesarios.
+- CORS restrictivo.
+- Validación de solicitudes.
+- Integración Lambda.
+- Manejo seguro de errores.
+
+## AWS Lambda
+
+- Python.
+- Validación de entradas.
+- Procesamiento de solicitudes permitidas.
+- Sin persistencia de mensajes.
+- IAM mínimo privilegio.
+
+## Amazon Bedrock
+
+Uso opcional y limitado a simplificación de texto no sensible.
+
+Requisitos:
+
+- Solicitud explícita del usuario.
+- Consentimiento antes de transmitir contenido.
+- Texto original y propuesta claramente diferenciados.
+- Aprobación antes de utilizar el resultado.
+- No almacenar prompts ni respuestas sensibles.
+- No enviar diagnósticos, mapas corporales ni comunicaciones hospitalarias privadas.
+
+No inventar model IDs, regiones o permisos disponibles.
+
+La aplicación debe funcionar sin Bedrock.
+
+## Amazon Polly
+
+No es obligatorio.
+
+La primera opción de síntesis de voz es Web Speech API.
+
+Evaluar Polly solo si existe una necesidad justificada y documentar conectividad, privacidad y costos.
+
+## Servicios que no se deben agregar sin justificación
+
+- RDS.
+- DynamoDB.
+- EC2.
+- SageMaker.
+- Cognito.
+- Almacenamiento de mensajes en S3.
+- Sistemas de analítica invasiva.
+
+No crear una base de datos solo para aparentar una arquitectura más completa.
+
+# 7. BACKEND Y API
+
+Implementar únicamente:
+
+GET /health
+
+POST /messages/simplify
+
+El endpoint de simplificación solo recibe texto no sensible autorizado por el usuario.
+
+Debe:
+
+- Validar entrada.
+- Aplicar límites.
+- Controlar errores.
+- Invocar Bedrock si está disponible.
+- No persistir contenido.
+- No registrar cuerpos de solicitud.
+- No generar recomendaciones médicas.
+
+Si Bedrock no está configurado, devolver un estado controlado sin romper la aplicación.
+
+No crear endpoints de almacenamiento de mensajes ni información médica.
+
+# 8. PRIVACIDAD Y SEGURIDAD
+
+Para el MVP:
+
+- No reconocimiento facial.
+- No biometría.
+- No cámara.
+- No micrófono.
+- No grabaciones.
+- No captura de voz.
+- No almacenamiento de imágenes.
+- No persistencia de mensajes.
+- No almacenamiento de diagnósticos.
+- No almacenamiento del mapa corporal.
+- No envío de mensajes privados a Bedrock.
+- No logs de contenido sensible.
+- No publicidad.
+- No tracking invasivo.
+
+Las preferencias de accesibilidad sí pueden persistirse localmente.
+
+Los mensajes y datos de sesión deben mantenerse en memoria y limpiarse al reiniciar o finalizar la sesión.
+
+No confundir síntesis de voz con captura de voz.
+
+No prometer seguridad absoluta ni cumplimiento normativo sin verificación.
+
+# 9. ACCESIBILIDAD
+
+Implementar:
+
+- Tema claro.
+- Tema oscuro real.
+- Tema de baja estimulación.
+- Preferencia del sistema.
+- Tamaño de texto ajustable.
+- Contraste.
+- Botones grandes.
+- Interfaz simplificada.
+- Navegación por teclado.
+- Compatibilidad con lectores de pantalla.
+- Focus visible.
+- Reduced Motion.
+- Etiquetas accesibles.
+- Mensajes claros.
+
+No exigir diagnósticos para activar preferencias.
+
+El tema de baja estimulación debe evitar grandes superficies blancas intensas, animaciones innecesarias y cambios bruscos de contraste.
+
+# 10. PWA Y OFFLINE
+
+Implementar:
+
+- Web App Manifest.
+- Service Worker.
+- Caché de recursos estáticos.
+- Estado de conectividad.
+- Funciones esenciales offline.
+- Actualización controlada.
+
+Los mensajes básicos y la navegación principal deben funcionar sin Internet.
+
+No guardar mensajes personales en caché persistente.
+
+Bedrock no estará disponible offline.
+
+# 11. LENGUA DE SEÑAS MEXICANA (LSM)
+
+IMPORTANTE: VOZ PRESENTE debe estar preparado arquitectónicamente para integrar LSM.
+
+No confundir LSM con ASL (American Sign Language).
+
+No traducir automáticamente LSM como si fuera español hablado representado con gestos.
+
+LSM tiene gramática, estructura y recursos lingüísticos propios.
+
+La comunicación signada incluye información de manos, movimiento, expresión facial y corporal.
+
+Reconocer letras o gestos aislados no equivale a traducir conversaciones.
+
+## FASE 1 — MVP: RECURSOS LSM
+
+Implementar un módulo LSM accesible y extensible.
+
+Debe permitir:
+
+- Consultar recursos educativos.
+- Reproducir videos de expresiones seleccionadas.
+- Mostrar descripción y contexto.
+- Organizar contenido por categorías.
+- Consultar mensajes básicos en LSM cuando exista material validado.
+- Identificar claramente contenido no disponible.
+- Identificar la fuente y validación de cada recurso.
+
+Utilizar videos de personas señantes reales y material autorizado.
+
+No generar videos de señas mediante avatares improvisados.
+
+No inventar traducciones.
+
+El contenido deberá ser revisado por personas sordas usuarias de LSM, intérpretes y especialistas.
+
+## FASE 2 — CÁMARA Y RECONOCIMIENTO EXPERIMENTAL DE LSM
+
+Diseñar un módulo futuro independiente denominado:
+
+LSM Camera Recognition.
+
+Este módulo NO debe activar la cámara automáticamente ni formar parte de la funcionalidad operativa del MVP.
+
+Debe estar preparado para integrarse sin modificar los módulos de comunicación principales.
+
+### Experiencia prevista
+
+1. La persona selecciona expresamente "Activar cámara para comunicación LSM".
+2. La aplicación explica para qué se utilizará la cámara.
+3. Solicita permiso del navegador.
+4. La persona puede cancelar.
+5. La cámara se activa únicamente después del consentimiento.
+6. El procesamiento ocurre localmente cuando sea técnicamente viable.
+7. El sistema presenta una propuesta de reconocimiento.
+8. La persona confirma, corrige o descarta el resultado.
+9. Solo después de su aprobación se convierte en un mensaje compartible.
+10. Existe un control visible y accesible para apagar la cámara inmediatamente.
+
+### Requisitos de privacidad
+
+- No activar cámara automáticamente.
+- No mantener cámara activa en segundo plano.
+- No grabar video.
+- No guardar imágenes.
+- No almacenar fotogramas.
+- No enviar video a AWS.
+- No enviar fotogramas a Bedrock.
+- No usar reconocimiento de identidad.
+- No crear perfiles biométricos.
+- Detener todos los MediaStreamTracks al apagar la cámara.
+- Limpiar buffers temporales al terminar.
+- Explicar claramente el permiso solicitado.
+
+El procesamiento local debe ser la arquitectura preferida.
+
+No implementar procesamiento cloud de video para este MVP.
+
+### Arquitectura técnica futura
+
+Diseñar interfaces desacopladas para:
+
+- CameraPermissionService.
+- CameraStreamController.
+- FrameProcessingService.
+- LSMRecognitionService.
+- LSMRecognitionResult.
+- LSMUserConfirmation.
+
+Evaluar tecnologías de visión por computadora que puedan ejecutarse localmente en navegador o dispositivo.
+
+No seleccionar un modelo sin verificar:
+
+- Licencia.
+- Disponibilidad.
+- Compatibilidad móvil.
+- Rendimiento.
+- Privacidad.
+- Exactitud.
+- Datos de entrenamiento.
+- Compatibilidad con LSM.
+
+Puedes investigar tecnologías como MediaPipe y TensorFlow.js para extracción de puntos de referencia y procesamiento local, pero no debes afirmar que por sí solas traducen LSM.
+
+### Alcance experimental
+
+La primera prueba podría explorar reconocimiento de un vocabulario limitado o alfabeto manual, siempre que exista un conjunto de datos apropiado y licencia compatible.
+
+No afirmar que el reconocimiento de un alfabeto representa traducción completa de LSM.
+
+No afirmar precisión sin pruebas con personas señantes que no participaron en el entrenamiento.
+
+### Validación comunitaria
+
+La evolución de esta funcionalidad debe involucrar:
+
+- Personas sordas usuarias nativas de LSM.
+- Intérpretes de LSM.
+- Lingüistas.
+- Especialistas en accesibilidad.
+- Variantes regionales de México.
+
+No tratar a la comunidad sorda únicamente como fuente de datos.
+
+La comunidad debe participar en el diseño, selección de vocabulario, validación y evaluación de errores.
+
+### Seguridad de comunicación
+
+El reconocimiento nunca debe convertirse automáticamente en un mensaje definitivo.
+
+Mostrar:
+
+- Resultado propuesto.
+- Nivel de confianza si está técnicamente calibrado.
+- Opción de corregir.
+- Opción de cancelar.
+- Confirmación explícita.
+
+Si el sistema no reconoce una seña, debe decir que no pudo reconocerla. Nunca inventar una traducción.
+
+No utilizar este módulo para decisiones clínicas ni emergencias críticas.
+
+## FASE 3 — EVOLUCIÓN
+
+Dejar documentada una ruta futura para reconocimiento de secuencias y traducción contextual LSM-español.
+
+No implementarla como una capacidad funcional sin:
+
+- Datos lingüísticos suficientes.
+- Derechos de uso.
+- Evaluación independiente.
+- Validación comunitaria.
+- Evaluación de variantes regionales.
+- Pruebas de comprensión contextual.
+- Evaluación de falsos positivos y falsos negativos.
+
+# 12. ÉTICA Y LÍMITES CLÍNICOS
+
+- No diagnosticar.
+- No prescribir.
+- No interpretar síntomas.
+- No tomar decisiones clínicas.
+- No interpretar silencio como consentimiento.
+- No permitir que familiares contesten automáticamente por la persona.
+- No afirmar que el personal médico fue notificado.
+- No retrasar atención médica.
+- No exigir interacción durante una crisis aguda.
+
+# 13. TESTING Y QA
+
+Ejecutar y documentar:
+
+- Instalación.
+- Build.
+- Pruebas unitarias.
+- Pruebas de componentes.
+- Navegación.
+- Mensajes rápidos.
+- Compositor.
+- Síntesis de voz.
+- Mapa corporal.
+- Preferencias.
+- Temas.
+- Responsive.
+- Offline.
+- Accesibilidad.
+- Backend.
+- Privacidad.
+- Revisión de dependencias.
+- Revisión de secretos.
+
+Validar escritorio, tablet y móvil.
+
+Si se desarrolla el prototipo futuro de cámara, realizar pruebas de permisos, activación, apagado y limpieza de recursos.
+
+No declarar exitosas pruebas que no se ejecutaron.
+
+# 14. INFRAESTRUCTURA COMO CÓDIGO
+
+Preferencia: AWS SAM para Lambda y API Gateway.
+
+Entregar:
+
+- Plantillas de infraestructura.
+- Políticas IAM de mínimo privilegio.
+- Variables configurables.
+- Configuración de entornos.
+- Procedimiento de despliegue.
+- Procedimiento de rollback.
+- Procedimiento de eliminación de recursos de prueba.
+- Documentación de costos potenciales.
+
+No desplegar infraestructura ni generar costos sin autorización.
+
+# 15. DOCUMENTACIÓN
+
+Crear:
+
+README.md
+
+docs/
+  SOFTWARE_ARCHITECTURE.md
+  AWS_ARCHITECTURE.md
+  ARCHITECTURE_DIAGRAM.md
+  PRIVACY_AND_SECURITY.md
+  ACCESSIBILITY.md
+  MOBILE_RESPONSIVE.md
+  PWA_OFFLINE.md
+  LSM_ROADMAP.md
+  API.md
+  DEPLOYMENT_AWS.md
+  TESTING.md
+
+Incluir diagramas Mermaid para arquitectura de software, arquitectura AWS y flujo futuro de reconocimiento LSM.
+
+Diferenciar claramente funcionalidades implementadas, simuladas y futuras.
+
+# 16. ESTRUCTURA FINAL DEL PROYECTO
+
+VOZ_PRESENTE/
+  frontend/
+  backend/
+  infrastructure/
+  tests/
+  docs/
+  README.md
+  .env.example
+  .gitignore
+
+Adapta la estructura si el proyecto existente utiliza una organización diferente y adecuada.
+
+No duplicar innecesariamente el frontend ni el backend.
+
+# 17. ENTREGABLES
+
+Generar:
+
+VOZ_PRESENTE_COMPLETE.zip
+
+Debe contener:
+
+- Código fuente completo.
+- Frontend.
+- Backend.
+- Infraestructura AWS.
+- Tests.
+- Documentación.
+- Diagramas.
+- Configuración de PWA.
+- Guías de ejecución y despliegue.
+
+Excluir:
+
+- node_modules.
+- Entornos virtuales.
+- Cachés.
+- Secretos.
+- Credenciales.
+- Archivos .env reales.
+- Datos personales.
+- Archivos temporales.
+
+Verificar que el ZIP exista, se pueda abrir y contenga todos los archivos esperados.
+
+# 18. EJECUCIÓN
+
+Primero inspecciona el proyecto.
+
+Después documenta el estado inicial.
+
+Implementa sobre el código existente.
+
+Ejecuta pruebas.
+
+Corrige errores.
+
+Genera los entregables.
+
+No respondas únicamente con un plan.
+
+No entregues pseudocódigo como sustituto de código funcional.
+
+No elimines pantallas aprobadas.
+
+No reconstruyas el diseño desde cero.
+
+No inventes despliegues, credenciales, modelos, resultados de pruebas ni capacidades de IA.
+
+Si falta una dependencia externa, termina todo lo que sí pueda completarse y documenta exactamente qué falta.
+
+# 19. INFORME FINAL
+
+Entrega un informe que incluya:
+
+1. Estado general del MVP.
+2. Arquitectura de software.
+3. Arquitectura AWS.
+4. Funcionalidades implementadas.
+5. Funcionalidades simuladas.
+6. Funcionalidades futuras.
+7. Comparación con diseños Figma desktop y mobile.
+8. Pruebas ejecutadas y resultados.
+9. Privacidad y seguridad.
+10. Estado de PWA y funcionamiento offline.
+11. Estado del módulo LSM.
+12. Servicios AWS pendientes de configurar.
+13. Limitaciones.
+14. Instrucciones de ejecución.
+15. Instrucciones de despliegue.
+16. Ruta exacta del ZIP final.
+
+El resultado debe ser un MVP real, accesible, responsive, seguro, técnicamente documentado y preparado para evolucionar sin comprometer la privacidad de sus usuarios.

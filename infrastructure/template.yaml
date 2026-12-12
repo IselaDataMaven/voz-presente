@@ -1,0 +1,66 @@
+AWSTemplateFormatVersion: "2010-09-09"
+Transform: AWS::Serverless-2016-10-31
+Description: VOZ PRESENTE - API (Lambda + HTTP API) con Bedrock, Polly y Transcribe Streaming.
+
+Parameters:
+  BedrockModelId:
+    Type: String
+    Default: ""
+    Description: >-
+      ID o perfil de inferencia del modelo de Bedrock habilitado en tu cuenta
+      (p. ej. us.amazon.nova-lite-v1:0). Vacío = simplificación "no disponible".
+  AllowedOrigin:
+    Type: String
+    Default: "*"
+    Description: Origen permitido por CORS (pon la URL de Amplify en producción).
+
+Globals:
+  Function:
+    Runtime: python3.12
+    Timeout: 20
+    MemorySize: 256
+
+Resources:
+  Api:
+    Type: AWS::Serverless::HttpApi
+    Properties:
+      CorsConfiguration:
+        AllowOrigins: [!Ref AllowedOrigin]
+        AllowMethods: [GET, POST, OPTIONS]
+        AllowHeaders: [Content-Type]
+        MaxAge: 600
+      DefaultRouteSettings:
+        ThrottlingBurstLimit: 20
+        ThrottlingRateLimit: 10
+
+  ApiFunction:
+    Type: AWS::Serverless::Function
+    Properties:
+      CodeUri: ../backend/src/
+      Handler: app.handler
+      Environment:
+        Variables:
+          BEDROCK_MODEL_ID: !Ref BedrockModelId
+          POLLY_VOICE: Mia
+          TRANSCRIBE_LANGUAGE: es-US
+      Policies:
+        - Statement:
+            - Effect: Allow
+              Action: [bedrock:InvokeModel, bedrock:Converse]
+              Resource: "*"
+            - Effect: Allow
+              Action: [polly:SynthesizeSpeech]
+              Resource: "*"
+            - Effect: Allow
+              Action: [transcribe:StartStreamTranscriptionWebSocket]
+              Resource: "*"
+      Events:
+        Health:    { Type: HttpApi, Properties: { ApiId: !Ref Api, Method: GET,  Path: /health } }
+        Simplify:  { Type: HttpApi, Properties: { ApiId: !Ref Api, Method: POST, Path: /messages/simplify } }
+        Synthesize: { Type: HttpApi, Properties: { ApiId: !Ref Api, Method: POST, Path: /speech/synthesize } }
+        Presign:   { Type: HttpApi, Properties: { ApiId: !Ref Api, Method: GET,  Path: /transcribe/presign } }
+
+Outputs:
+  ApiUrl:
+    Description: Pon este valor en VITE_API_BASE_URL
+    Value: !Sub "https://${Api}.execute-api.${AWS::Region}.amazonaws.com"

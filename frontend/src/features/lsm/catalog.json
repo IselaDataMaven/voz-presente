@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "categories": [
+    { "id": "respuestas", "label": "Respuestas básicas" },
+    { "id": "necesidades", "label": "Necesidades básicas" },
+    { "id": "salud", "label": "Atención de salud" },
+    { "id": "cortesia", "label": "Saludos y cortesía" },
+    { "id": "alfabeto", "label": "Alfabeto manual" }
+  ],
+  "resources": [
+    { "id": "respuesta-si", "category": "respuestas", "title": "Sí", "writtenEquivalent": "Sí.", "description": "Respuesta afirmativa.", "video": null, "source": null, "validation": { "status": "pending", "validatedBy": [] } },
+    { "id": "respuesta-no", "category": "respuestas", "title": "No", "writtenEquivalent": "No.", "description": "Respuesta negativa.", "video": null, "source": null, "validation": { "status": "pending", "validatedBy": [] } },
+    { "id": "respuesta-no-se", "category": "respuestas", "title": "No lo sé", "writtenEquivalent": "No lo sé.", "description": "Expresar duda o desconocimiento.", "video": null, "source": null, "validation": { "status": "pending", "validatedBy": [] } },
+    { "id": "respuesta-espera", "category": "respuestas", "title": "Espera", "writtenEquivalent": "Espera.", "description": "Pedir una pausa.", "video": null, "source": null, "validation": { "status": "pending", "validatedBy": [] } },
+    { "id": "necesidad-agua", "category": "necesidades", "title": "Necesito agua", "writtenEquivalent": "Necesito agua.", "description": "Expresar una necesidad básica.", "video": null, "source": null, "validation": { "status": "pending", "validatedBy": [] } },
+    { "id": "necesidad-bano", "category": "necesidades", "title": "Necesito ir al baño", "writtenEquivalent": "Necesito ir al baño.", "description": "Expresar una necesidad básica.", "video": null, "source": null, "validation": { "status": "pending", "validatedBy": [] } },
+    { "id": "salud-ayuda", "category": "salud", "title": "Necesito ayuda", "writtenEquivalent": "Necesito ayuda.", "description": "Pedir apoyo durante la atención.", "context": "Uso informativo. No sustituye a un intérprete ni a los servicios de emergencia.", "video": null, "source": null, "validation": { "status": "pending", "validatedBy": [] } },
+    { "id": "salud-privado", "category": "salud", "title": "Quiero hablar en privado", "writtenEquivalent": "Quiero hablar en privado.", "description": "Solicitar privacidad.", "video": null, "source": null, "validation": { "status": "pending", "validatedBy": [] } },
+    { "id": "cortesia-hola", "category": "cortesia", "title": "Hola", "writtenEquivalent": "Hola.", "description": "Saludo.", "video": null, "source": null, "validation": { "status": "pending", "validatedBy": [] } },
+    { "id": "cortesia-gracias", "category": "cortesia", "title": "Gracias", "writtenEquivalent": "Gracias.", "description": "Agradecimiento.", "video": null, "source": null, "validation": { "status": "pending", "validatedBy": [] } },
+    { "id": "alfabeto-manual", "category": "alfabeto", "title": "Alfabeto manual mexicano", "writtenEquivalent": "Alfabeto manual.", "description": "Deletreo manual de nombres y términos. No equivale a conversar en LSM.", "video": null, "source": null, "validation": { "status": "pending", "validatedBy": [] } }
+  ]
+}
